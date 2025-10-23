@@ -6,13 +6,11 @@
         {
             "label": "Build Debug with Yocto SDK",
             "type": "shell",
-            "command": "mkdir -p build && cd build && source /opt/poky/4.0.28/environment-setup-cortexa53-poky-linux && cmake .. && make",
+            "command": "rm -rf build && mkdir -p build && cd build && cmake .. && make",
             "group": {
                 "kind": "build",
                 "isDefault": true
             }
-            
-          
         },
         
         {
@@ -24,7 +22,7 @@
         {
             "label": "Build Release with Yocto SDK",
             "type": "shell",
-            "command": "mkdir -p build && cd build && source /opt/poky/4.0.28/environment-setup-cortexa53-poky-linux && cmake -DCMAKE_BUILD_TYPE=Release .. && make"
+            "command": "rm -rf build && mkdir -p build && cd build && cmake .. && make"
         },
         
         {
