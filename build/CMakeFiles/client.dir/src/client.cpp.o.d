@@ -111,4 +111,196 @@ CMakeFiles/client.dir/src/client.cpp.o: \
  /usr/include/c++/8/bits/locale_facets.tcc \
  /usr/include/c++/8/bits/basic_ios.tcc \
  /usr/include/c++/8/bits/ostream.tcc /usr/include/c++/8/istream \
- /usr/include/c++/8/bits/istream.tcc
+ /usr/include/c++/8/bits/istream.tcc /usr/include/opencv2/opencv.hpp \
+ /usr/include/opencv2/opencv_modules.hpp /usr/include/opencv2/core.hpp \
+ /usr/include/opencv2/core/cvdef.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/limits.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/syslimits.h \
+ /usr/include/limits.h /usr/include/bits/posix1_lim.h \
+ /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
+ /usr/include/bits/posix2_lim.h /usr/include/bits/xopen_lim.h \
+ /usr/include/bits/uio_lim.h /usr/include/opencv2/core/hal/interface.h \
+ /usr/include/c++/8/cstddef /usr/include/opencv2/core/cv_cpu_dispatch.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/emmintrin.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/xmmintrin.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/mmintrin.h \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/mm_malloc.h \
+ /usr/include/c++/8/stdlib.h /usr/include/c++/8/array \
+ /usr/include/c++/8/utility /usr/include/c++/8/bits/stl_relops.h \
+ /usr/include/opencv2/core/version.hpp /usr/include/opencv2/core/base.hpp \
+ /usr/include/c++/8/climits /usr/include/c++/8/algorithm \
+ /usr/include/c++/8/bits/stl_algo.h \
+ /usr/include/c++/8/bits/algorithmfwd.h \
+ /usr/include/c++/8/bits/stl_heap.h /usr/include/c++/8/bits/stl_tempbuf.h \
+ /usr/include/c++/8/bits/stl_construct.h \
+ /usr/include/c++/8/bits/uniform_int_dist.h \
+ /usr/include/opencv2/core/cvstd.hpp /usr/include/c++/8/cstring \
+ /usr/include/string.h /usr/include/strings.h /usr/include/c++/8/cmath \
+ /usr/include/math.h /usr/include/bits/math-vector.h \
+ /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h /usr/include/c++/8/bits/specfun.h \
+ /usr/include/c++/8/tr1/gamma.tcc \
+ /usr/include/c++/8/tr1/special_function_util.h \
+ /usr/include/c++/8/tr1/bessel_function.tcc \
+ /usr/include/c++/8/tr1/special_function_util.h \
+ /usr/include/c++/8/tr1/beta_function.tcc \
+ /usr/include/c++/8/tr1/ell_integral.tcc \
+ /usr/include/c++/8/tr1/exp_integral.tcc \
+ /usr/include/c++/8/tr1/hypergeometric.tcc \
+ /usr/include/c++/8/tr1/legendre_function.tcc \
+ /usr/include/c++/8/tr1/modified_bessel_func.tcc \
+ /usr/include/c++/8/tr1/poly_hermite.tcc \
+ /usr/include/c++/8/tr1/poly_laguerre.tcc \
+ /usr/include/c++/8/tr1/riemann_zeta.tcc \
+ /usr/include/opencv2/core/ptr.inl.hpp \
+ /usr/include/opencv2/core/neon_utils.hpp \
+ /usr/include/opencv2/core/vsx_utils.hpp /usr/include/assert.h \
+ /usr/include/opencv2/core/check.hpp /usr/include/opencv2/core/traits.hpp \
+ /usr/include/opencv2/core/matx.hpp \
+ /usr/include/opencv2/core/saturate.hpp \
+ /usr/include/opencv2/core/fast_math.hpp \
+ /usr/include/opencv2/core/types.hpp /usr/include/c++/8/cfloat \
+ /usr/lib/gcc/x86_64-redhat-linux/8/include/float.h \
+ /usr/include/c++/8/vector /usr/include/c++/8/bits/stl_uninitialized.h \
+ /usr/include/c++/8/bits/stl_vector.h \
+ /usr/include/c++/8/bits/stl_bvector.h /usr/include/c++/8/bits/vector.tcc \
+ /usr/include/opencv2/core/mat.hpp \
+ /usr/include/opencv2/core/bufferpool.hpp \
+ /usr/include/opencv2/core/mat.inl.hpp \
+ /usr/include/opencv2/core/persistence.hpp \
+ /usr/include/opencv2/core/operations.hpp \
+ /usr/include/opencv2/core/cvstd.inl.hpp /usr/include/c++/8/complex \
+ /usr/include/c++/8/sstream /usr/include/c++/8/bits/sstream.tcc \
+ /usr/include/opencv2/core/utility.hpp /usr/include/c++/8/functional \
+ /usr/include/c++/8/tuple /usr/include/c++/8/bits/uses_allocator.h \
+ /usr/include/c++/8/bits/invoke.h /usr/include/c++/8/bits/refwrap.h \
+ /usr/include/c++/8/bits/std_function.h /usr/include/c++/8/unordered_map \
+ /usr/include/c++/8/ext/aligned_buffer.h \
+ /usr/include/c++/8/bits/hashtable.h \
+ /usr/include/c++/8/bits/hashtable_policy.h \
+ /usr/include/c++/8/bits/node_handle.h /usr/include/c++/8/optional \
+ /usr/include/c++/8/bits/enable_special_members.h \
+ /usr/include/c++/8/bits/unordered_map.h \
+ /usr/include/opencv2/core/core_c.h /usr/include/opencv2/core/types_c.h \
+ /usr/include/opencv2/core/optim.hpp /usr/include/opencv2/core/ovx.hpp \
+ /usr/include/opencv2/core/cvdef.h /usr/include/opencv2/calib3d.hpp \
+ /usr/include/opencv2/features2d.hpp \
+ /usr/include/opencv2/flann/miniflann.hpp \
+ /usr/include/opencv2/flann/defines.h /usr/include/opencv2/flann/config.h \
+ /usr/include/opencv2/core/affine.hpp \
+ /usr/include/opencv2/calib3d/calib3d_c.h /usr/include/opencv2/dnn.hpp \
+ /usr/include/opencv2/dnn/dnn.hpp /usr/include/opencv2/dnn/dict.hpp \
+ /usr/include/c++/8/map /usr/include/c++/8/bits/stl_tree.h \
+ /usr/include/c++/8/bits/stl_map.h /usr/include/c++/8/bits/stl_multimap.h \
+ /usr/include/opencv2/dnn/layer.hpp /usr/include/opencv2/dnn/dnn.inl.hpp \
+ /usr/include/opencv2/dnn/utils/inference_engine.hpp \
+ /usr/include/opencv2/dnn/dnn.hpp /usr/include/opencv2/flann.hpp \
+ /usr/include/opencv2/flann/flann_base.hpp /usr/include/c++/8/cassert \
+ /usr/include/opencv2/flann/general.h /usr/include/opencv2/flann/matrix.h \
+ /usr/include/opencv2/flann/params.h /usr/include/opencv2/flann/any.h \
+ /usr/include/opencv2/flann/defines.h /usr/include/opencv2/flann/saving.h \
+ /usr/include/opencv2/flann/nn_index.h \
+ /usr/include/opencv2/flann/result_set.h /usr/include/c++/8/set \
+ /usr/include/c++/8/bits/stl_set.h /usr/include/c++/8/bits/stl_multiset.h \
+ /usr/include/opencv2/flann/all_indices.h \
+ /usr/include/opencv2/flann/kdtree_index.h \
+ /usr/include/opencv2/flann/dynamic_bitset.h \
+ /usr/include/opencv2/flann/dist.h /usr/include/opencv2/flann/heap.h \
+ /usr/include/opencv2/flann/allocator.h \
+ /usr/include/opencv2/flann/random.h \
+ /usr/include/opencv2/flann/kdtree_single_index.h \
+ /usr/include/opencv2/flann/kmeans_index.h \
+ /usr/include/opencv2/flann/logger.h \
+ /usr/include/opencv2/flann/composite_index.h \
+ /usr/include/opencv2/flann/linear_index.h \
+ /usr/include/opencv2/flann/hierarchical_clustering_index.h \
+ /usr/include/opencv2/flann/lsh_index.h \
+ /usr/include/opencv2/flann/lsh_table.h /usr/include/c++/8/iomanip \
+ /usr/include/c++/8/locale /usr/include/c++/8/bits/locale_facets_nonio.h \
+ /usr/include/c++/8/ctime \
+ /usr/include/c++/8/x86_64-redhat-linux/bits/time_members.h \
+ /usr/include/c++/8/x86_64-redhat-linux/bits/messages_members.h \
+ /usr/include/libintl.h /usr/include/c++/8/bits/codecvt.h \
+ /usr/include/c++/8/bits/locale_facets_nonio.tcc \
+ /usr/include/c++/8/bits/locale_conv.h \
+ /usr/include/c++/8/bits/unique_ptr.h \
+ /usr/include/c++/8/bits/quoted_string.h /usr/include/c++/8/math.h \
+ /usr/include/opencv2/flann/autotuned_index.h \
+ /usr/include/opencv2/flann/ground_truth.h \
+ /usr/include/opencv2/flann/index_testing.h \
+ /usr/include/opencv2/flann/timer.h /usr/include/opencv2/flann/sampling.h \
+ /usr/include/opencv2/highgui.hpp /usr/include/opencv2/imgcodecs.hpp \
+ /usr/include/opencv2/videoio.hpp \
+ /usr/include/opencv2/highgui/highgui_c.h \
+ /usr/include/opencv2/imgproc/imgproc_c.h \
+ /usr/include/opencv2/imgproc/types_c.h \
+ /usr/include/opencv2/imgcodecs/imgcodecs_c.h \
+ /usr/include/opencv2/videoio/videoio_c.h \
+ /usr/include/opencv2/imgproc.hpp /usr/include/opencv2/ml.hpp \
+ /usr/include/opencv2/ml/ml.inl.hpp /usr/include/opencv2/objdetect.hpp \
+ /usr/include/opencv2/objdetect/detection_based_tracker.hpp \
+ /usr/include/opencv2/objdetect/objdetect_c.h /usr/include/c++/8/deque \
+ /usr/include/c++/8/bits/stl_deque.h /usr/include/c++/8/bits/deque.tcc \
+ /usr/include/opencv2/photo.hpp /usr/include/opencv2/photo/photo_c.h \
+ /usr/include/opencv2/shape.hpp /usr/include/opencv2/shape/emdL1.hpp \
+ /usr/include/opencv2/shape/shape_transformer.hpp \
+ /usr/include/opencv2/shape/hist_cost.hpp \
+ /usr/include/opencv2/shape/shape_distance.hpp \
+ /usr/include/opencv2/stitching.hpp \
+ /usr/include/opencv2/stitching/warpers.hpp \
+ /usr/include/opencv2/stitching/detail/warpers.hpp \
+ /usr/include/opencv2/core/cuda.hpp \
+ /usr/include/opencv2/core/cuda_types.hpp \
+ /usr/include/opencv2/core/cuda.inl.hpp \
+ /usr/include/opencv2/stitching/detail/warpers_inl.hpp \
+ /usr/include/opencv2/stitching/detail/warpers.hpp \
+ /usr/include/opencv2/stitching/detail/matchers.hpp \
+ /usr/include/opencv2/stitching/detail/motion_estimators.hpp \
+ /usr/include/opencv2/stitching/detail/matchers.hpp \
+ /usr/include/opencv2/stitching/detail/util.hpp /usr/include/c++/8/list \
+ /usr/include/c++/8/bits/stl_list.h \
+ /usr/include/c++/8/bits/allocated_ptr.h /usr/include/c++/8/bits/list.tcc \
+ /usr/include/opencv2/stitching/detail/util_inl.hpp \
+ /usr/include/c++/8/queue /usr/include/c++/8/bits/stl_queue.h \
+ /usr/include/opencv2/stitching/detail/camera.hpp \
+ /usr/include/opencv2/stitching/detail/exposure_compensate.hpp \
+ /usr/include/opencv2/stitching/detail/seam_finders.hpp \
+ /usr/include/opencv2/stitching/detail/blenders.hpp \
+ /usr/include/opencv2/stitching/detail/camera.hpp \
+ /usr/include/opencv2/superres.hpp \
+ /usr/include/opencv2/superres/optical_flow.hpp \
+ /usr/include/opencv2/video.hpp /usr/include/opencv2/video/tracking.hpp \
+ /usr/include/opencv2/video/background_segm.hpp \
+ /usr/include/opencv2/video/tracking_c.h \
+ /usr/include/opencv2/videostab.hpp \
+ /usr/include/opencv2/videostab/stabilizer.hpp \
+ /usr/include/opencv2/videostab/global_motion.hpp \
+ /usr/include/c++/8/fstream \
+ /usr/include/c++/8/x86_64-redhat-linux/bits/basic_file.h \
+ /usr/include/c++/8/x86_64-redhat-linux/bits/c++io.h \
+ /usr/include/c++/8/bits/fstream.tcc \
+ /usr/include/opencv2/videostab/optical_flow.hpp \
+ /usr/include/opencv2/videostab/motion_core.hpp \
+ /usr/include/opencv2/videostab/outlier_rejection.hpp \
+ /usr/include/opencv2/videostab/motion_stabilizing.hpp \
+ /usr/include/opencv2/videostab/frame_source.hpp \
+ /usr/include/opencv2/videostab/log.hpp \
+ /usr/include/opencv2/videostab/inpainting.hpp \
+ /usr/include/opencv2/videostab/fast_marching.hpp \
+ /usr/include/opencv2/videostab/fast_marching_inl.hpp \
+ /usr/include/opencv2/videostab/deblurring.hpp \
+ /usr/include/opencv2/videostab/wobble_suppression.hpp \
+ /usr/include/opencv2/videostab/ring_buffer.hpp /usr/include/sys/socket.h \
+ /usr/include/bits/types/struct_iovec.h /usr/include/bits/socket.h \
+ /usr/include/bits/socket_type.h /usr/include/bits/sockaddr.h \
+ /usr/include/asm/socket.h /usr/include/asm-generic/socket.h \
+ /usr/include/asm/sockios.h /usr/include/asm-generic/sockios.h \
+ /usr/include/bits/types/struct_osockaddr.h /usr/include/netinet/in.h \
+ /usr/include/bits/in.h /usr/include/arpa/inet.h /usr/include/unistd.h \
+ /usr/include/bits/posix_opt.h /usr/include/bits/environments.h \
+ /usr/include/bits/confname.h /usr/include/bits/getopt_posix.h \
+ /usr/include/bits/getopt_core.h
