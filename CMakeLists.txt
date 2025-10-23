@@ -20,5 +20,7 @@ find_package(OpenCV REQUIRED)
 add_executable(${PROJECT_NAME} src/client.cpp)
 
 # Link OpenCV libraries
-target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
-target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})
+#target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
+include_directories(${OpenCV_INCLUDE_DIRS})
+target_link_libraries(client ${OpenCV_LIBRARIES})
+#target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})

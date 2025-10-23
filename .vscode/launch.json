@@ -8,14 +8,14 @@
             "name": "(gdb) Launch",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/prog",
+            "program": "${workspaceFolder}/build/client",
             "preLaunchTask": "Deploy to Odroid and start gdbserver",
             "args": [],
             "stopAtEntry": true,
             "cwd": "${workspaceFolder}",
-            "targetArchitecture": "arm64",
-            "miDebuggerPath": "/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gdb",
-            "miDebuggerServerAddress": "192.168.7.2:3000",
+            //"targetArchitecture": "arm64",
+            //"miDebuggerPath": "/opt/poky/4.0.28/sysroots/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux-gdb",
+            //"miDebuggerServerAddress": "192.168.7.2:3000",
             "environment": [],
             "externalConsole": false,
             "MIMode": "gdb",
@@ -29,11 +29,6 @@
                     "description": "Set Disassembly Flavor to Intel",
                     "text": "-gdb-set disassembly-flavor intel",
                     "ignoreFailures": true
-                },
-
-                {
-                    "description": "Set sysroot",
-                    "text": "set sysroot /opt/poky/4.0.28/sysroots/cortexa53-poky-linux/"
                 }
 
             ]
