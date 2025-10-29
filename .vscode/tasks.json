@@ -12,19 +12,16 @@
                 "isDefault": true
             }
         },
-        
         {
             "label": "build clean",
             "type": "shell",
             "command": "rm -rf build"
         },
-
         {
             "label": "Build Release with Yocto SDK",
             "type": "shell",
             "command": "rm -rf build && mkdir -p build && cd build && cmake .. && make"
         },
-        
         {
             "label": "Deploy to Odroid and start gdbserver",
             "isBackground": true,
