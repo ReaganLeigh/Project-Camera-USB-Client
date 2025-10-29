@@ -1,3 +1,0 @@
-/export/tmp/4205_13/client/build/CMakeFiles/client.dir
-/export/tmp/4205_13/client/build/CMakeFiles/edit_cache.dir
-/export/tmp/4205_13/client/build/CMakeFiles/rebuild_cache.dir
