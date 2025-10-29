@@ -47,7 +47,7 @@ int main() {
 
     // Wait 30ms for user input
     int key = cv::waitKey(30);
-    
+
     char message;
     if (key == -1) {
       // No key pressed, send 'c' to continue
@@ -80,8 +80,8 @@ int main() {
   // Clean up
   cv::destroyAllWindows();
   close(sock);
-  
+
   std::cout << "Client terminated with exit code 0" << std::endl;
-  std::cout.flush();  // Force output to display
+  std::cout.flush(); // Force output to display
   return 0;
 }
