@@ -6,6 +6,14 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+constexpr int SERVER_PORT{4099};
+constexpr int BUFFER_SIZE{2};
+constexpr int WINDOW_WIDTH{800};
+constexpr int WINDOW_HEIGHT{600};
+constexpr int KEY_WAIT_MS{30};
+constexpr const char *WINDOW_NAME{"Surveillance vidéo"};
+constexpr const char *SERVER_IP{"192.168.7.2"};
+
 int main() {
   // Create socket
   int sock = socket(AF_INET, SOCK_STREAM, 0);
@@ -15,19 +23,19 @@ int main() {
   }
 
   // Configure server address
-  struct sockaddr_in serv_addr;
-  serv_addr.sin_family = AF_INET;
-  serv_addr.sin_port = htons(4099);
+  sockaddr_in servAddr{};
+  servAddr.sin_family = AF_INET;
+  servAddr.sin_port = htons(SERVER_PORT);
 
-  // Convert IPv4 address from text to binary (use Odroid-C2 IP: 192.168.7.2)
-  if (inet_pton(AF_INET, "192.168.7.2", &serv_addr.sin_addr) <= 0) {
+  // Convert IPv4 address from text to binary
+  if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
     std::cerr << "Invalid address" << std::endl;
     close(sock);
     return 1;
   }
 
   // Connect to server
-  if (connect(sock, (struct sockaddr *)&serv_addr, sizeof(serv_addr)) < 0) {
+  if (connect(sock, (sockaddr *)&servAddr, sizeof(servAddr)) < 0) {
     std::cerr << "Connection failed" << std::endl;
     close(sock);
     return 1;
@@ -36,19 +44,19 @@ int main() {
   std::cout << "Connected to server" << std::endl;
 
   // Create OpenCV window
-  cv::namedWindow("Surveillance vidéo", cv::WINDOW_AUTOSIZE);
-  cv::Mat empty_image = cv::Mat::zeros(600, 800, CV_8UC3);
+  cv::namedWindow(WINDOW_NAME, cv::WINDOW_AUTOSIZE);
+  cv::Mat emptyImage = cv::Mat::zeros(WINDOW_HEIGHT, WINDOW_WIDTH, CV_8UC3);
 
   // Main loop
-  char buffer[2] = {0};
+  char buffer[BUFFER_SIZE] = {0};
   while (true) {
     // Display the window every iteration to keep it visible
-    cv::imshow("Surveillance vidéo", empty_image);
+    cv::imshow(WINDOW_NAME, emptyImage);
 
-    // Wait 30ms for user input
-    int key = cv::waitKey(30);
+    // Wait for user input
+    const int key = cv::waitKey(KEY_WAIT_MS);
+    char message{};
 
-    char message;
     if (key == -1) {
       // No key pressed, send 'c' to continue
       message = 'c';
@@ -56,6 +64,7 @@ int main() {
       // User pressed 'q', send 'k' to kill
       message = 'k';
       send(sock, &message, 1, 0);
+
       // Wait for server response
       recv(sock, buffer, 1, 0);
       if (buffer[0] == 'k') {
@@ -69,6 +78,7 @@ int main() {
 
     if (message == 'c') {
       send(sock, &message, 1, 0);
+
       // Wait for server response
       recv(sock, buffer, 1, 0);
       if (buffer[0] != 'o') {
@@ -80,8 +90,7 @@ int main() {
   // Clean up
   cv::destroyAllWindows();
   close(sock);
-
   std::cout << "Client terminated with exit code 0" << std::endl;
-  std::cout.flush(); // Force output to display
+  std::cout.flush();
   return 0;
 }
