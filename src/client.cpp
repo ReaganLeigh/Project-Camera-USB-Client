@@ -1,5 +1,7 @@
 #include <arpa/inet.h>
+#include <chrono>
 #include <cstring>
+#include <iomanip>
 #include <iostream>
 #include <netinet/in.h>
 #include <opencv2/opencv.hpp>
@@ -11,8 +13,20 @@ constexpr int BUFFER_SIZE{2};
 constexpr int WINDOW_WIDTH{800};
 constexpr int WINDOW_HEIGHT{600};
 constexpr int KEY_WAIT_MS{30};
-constexpr const char *WINDOW_NAME{"Surveillance vidéo"};
-constexpr const char *SERVER_IP{"192.168.7.2"};
+constexpr const char* WINDOW_NAME{"Surveillance vidéo"};
+constexpr const char* SERVER_IP{"192.168.7.2"};
+
+void AfficherTimestamp() {
+  const auto maintenant = std::chrono::system_clock::now();
+  const auto temps = std::chrono::system_clock::to_time_t(maintenant);
+  const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                      maintenant.time_since_epoch()) %
+                  1000;
+
+  std::cout << "[" << std::put_time(std::localtime(&temps), "%H:%M:%S") << "."
+            << std::setfill('0') << std::setw(3) << ms.count() << "] "
+            << "Boucle exécutée" << std::endl;
+}
 
 int main() {
   // Create socket
@@ -50,6 +64,9 @@ int main() {
   // Main loop
   char buffer[BUFFER_SIZE] = {0};
   while (true) {
+    // Afficher le timestamp à chaque itération
+    AfficherTimestamp();
+
     // Display the window every iteration to keep it visible
     cv::imshow(WINDOW_NAME, emptyImage);
 
