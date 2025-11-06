@@ -14,40 +14,75 @@ constexpr int KEY_WAIT_MS{30};
 constexpr const char *WINDOW_NAME{"Surveillance vidéo"};
 constexpr const char *SERVER_IP{"192.168.7.2"};
 
-bool recevoirImage(int sock, cv::Mat &image) {
-  // Recevoir les metadonnees
-  int rows{0};
-  int cols{0};
-  int type{0};
-  int imageSize{0};
 
-  // Reception rows
-  if (recv(sock, &rows, sizeof(rows), MSG_WAITALL) != sizeof(rows)) {
+//fonctions du reseau
+int CreerSocket() {
+  const int sock = socket(AF_INET, SOCK_STREAM, 0);
+  if (sock == -1) {
+    std::cerr << "Socket creation failed" << std::endl;
+  }
+  return sock;
+}
+
+bool ConnecterAuServeur(int sock) {
+  sockaddr_in servAddr{};
+  servAddr.sin_family = AF_INET;
+  servAddr.sin_port = htons(SERVER_PORT);
+
+  if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
+    std::cerr << "Invalid address" << std::endl;
     return false;
   }
 
-  // Reception cols
-  if (recv(sock, &cols, sizeof(cols), MSG_WAITALL) != sizeof(cols)) {
+  if (connect(sock, (sockaddr*)&servAddr, sizeof(servAddr)) < 0) {
+    std::cerr << "Connection failed" << std::endl;
     return false;
   }
 
-  // Reception type
-  if (recv(sock, &type, sizeof(type), MSG_WAITALL) != sizeof(type)) {
+  std::cout << "Connected to server" << std::endl;
+  return true;
+}
+
+//fonction pour la communication
+bool EnvoyerCaractere(int socket, char caractere) {
+  return send(socket, &caractere, 1, 0) == 1;
+}
+
+char RecevoirCaractere(int socket) {
+  char buffer[BUFFER_SIZE] = {0};
+  const int bytesReceived = recv(socket, buffer, 1, 0);
+  if (bytesReceived <= 0) {
+    return '\0';
+  }
+  return buffer[0];
+}
+
+
+//fonctions de reception de limage
+bool RecevoirEntier(int socket, int& valeur) {
+  return recv(socket, &valeur, sizeof(valeur), MSG_WAITALL) == sizeof(valeur);
+}
+
+bool RecevoirMetadonnees(int sock, int& rows, int& cols, int& type,
+                         int& imageSize) {
+  if (!RecevoirEntier(sock, rows)) {
     return false;
   }
-
-  // Reception imageSize
-  if (recv(sock, &imageSize, sizeof(imageSize), MSG_WAITALL) !=
-      sizeof(imageSize)) {
+  if (!RecevoirEntier(sock, cols)) {
     return false;
   }
+  if (!RecevoirEntier(sock, type)) {
+    return false;
+  }
+  if (!RecevoirEntier(sock, imageSize)) {
+    return false;
+  }
+  return true;
+}
 
-  // Creer la matrice pour l'image
-  image = cv::Mat(rows, cols, type);
-
-  // Recevoir les donnees de l'image
+bool RecevoirDonneesImage(int sock, cv::Mat& image, int imageSize) {
+  char* imageData = reinterpret_cast<char*>(image.data);
   int bytesReceived{0};
-  char *imageData = reinterpret_cast<char *>(image.data);
 
   while (bytesReceived < imageSize) {
     const int result =
@@ -61,93 +96,110 @@ bool recevoirImage(int sock, cv::Mat &image) {
   return true;
 }
 
-int main() {
-  // Creation du socket
-  int sock = socket(AF_INET, SOCK_STREAM, 0);
-  if (sock == -1) {
-    std::cerr << "Socket creation failed" << std::endl;
-    return 1;
+bool RecevoirImage(int sock, cv::Mat& image) {
+  int rows{0};
+  int cols{0};
+  int type{0};
+  int imageSize{0};
+
+  if (!RecevoirMetadonnees(sock, rows, cols, type, imageSize)) {
+    std::cerr << "Failed to receive image metadata" << std::endl;
+    return false;
   }
 
-  // Configurer l adresse du serveur
-  sockaddr_in servAddr{};
-  servAddr.sin_family = AF_INET;
-  servAddr.sin_port = htons(SERVER_PORT);
+  image = cv::Mat(rows, cols, type);
 
-  // Convertir des adresses IPv4 de fichier texte en binaire
-  if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
-    std::cerr << "Invalid address" << std::endl;
-    close(sock);
-    return 1;
+  if (!RecevoirDonneesImage(sock, image, imageSize)) {
+    std::cerr << "Failed to receive image data" << std::endl;
+    return false;
   }
 
-  // Connection au serveur
-  if (connect(sock, (sockaddr *)&servAddr, sizeof(servAddr)) < 0) {
-    std::cerr << "Connection failed" << std::endl;
-    close(sock);
-    return 1;
+  return true;
+}
+
+//intialise appel des fonctions d<affichage
+void CreerFenetre() { cv::namedWindow(WINDOW_NAME, cv::WINDOW_AUTOSIZE); }
+
+void AfficherImage(const cv::Mat& image) { cv::imshow(WINDOW_NAME, image); }
+
+void FermerFenetres() { cv::destroyAllWindows(); }
+
+//FOnction des caracteres et les messages a envoyer
+char DeterminerMessageAEnvoyer(int key) {
+  if (key == -1) {
+    return 'c';
+  }
+  if (key == 'q' || key == 'Q') {
+    return 'k';
+  }
+  return 'c';
+}
+
+bool TraiterReponseServeur(int sock, char messageEnvoye, cv::Mat& image) {
+  const char reponse = RecevoirCaractere(sock);
+
+  if (messageEnvoye == 'k') {
+    if (reponse == 'k') {
+      std::cout << "Arrêt demandé" << std::endl;
+      return false;
+    }
   }
 
-  std::cout << "Connected to server" << std::endl;
-
-  // Creation d une fenetre OpenCV
-  cv::namedWindow(WINDOW_NAME, cv::WINDOW_AUTOSIZE);
-
-  char buffer[BUFFER_SIZE] = {0};
-  cv::Mat receivedImage{};
-
-  while (true) {
-    std::cout << "Boucle exécutée" << std::endl;
-
-    // Attente de l entree de l utilisateur
-    const int key = cv::waitKey(KEY_WAIT_MS);
-    char message{};
-
-    if (key == -1) {
-      // Envoie de c si rien appuye
-      message = 'c';
-    } else if (key == 'q' || key == 'Q') {
-      // Utilisateur a appuyer sur q, donc k retourne
-      message = 'k';
-      send(sock, &message, 1, 0);
-
-      // Attente de la reponse du serveur
-      recv(sock, buffer, 1, 0);
-      if (buffer[0] == 'k') {
-        std::cout << "Arrêt demandé" << std::endl;
-        break;
+  if (messageEnvoye == 'c') {
+    if (reponse == 'o') {
+      if (RecevoirImage(sock, image)) {
+        AfficherImage(image);
+        return true;
+      } else {
+        return false;
       }
     } else {
-      message = 'c';
-    }
-
-    if (message == 'c') {
-      // Envoyer le message 'c'
-      send(sock, &message, 1, 0);
-
-      // Attente de la reponse du serveur
-      recv(sock, buffer, 1, 0);
-
-      if (buffer[0] == 'o') {
-        // Le serveur va envoyer une image
-        std::cout << "Receiving image..." << std::endl;
-
-        if (recevoirImage(sock, receivedImage)) {
-          // Afficher l'image reçue
-          cv::imshow(WINDOW_NAME, receivedImage);
-          std::cout << "Image received and displayed" << std::endl;
-        } else {
-          std::cerr << "Failed to receive image" << std::endl;
-          break;
-        }
-      } else {
-        break;
-      }
+      return false;
     }
   }
 
-  // Nettoyer
-  cv::destroyAllWindows();
+  return true;
+}
+
+int main() {
+  // Creer le socket
+  const int sock = CreerSocket();
+  if (sock == -1) {
+    return 1;
+  }
+
+  // Connecter au serveur
+  if (!ConnecterAuServeur(sock)) {
+    close(sock);
+    return 1;
+  }
+
+  // Creer la fenetre OpenCV
+  CreerFenetre();
+
+  // Boucle principale
+  cv::Mat receivedImage{};
+  bool continuer{true};
+
+  while (continuer) {
+    // Attendre entre utilisateur (30ms)
+    const int key = cv::waitKey(KEY_WAIT_MS);
+
+    // Determiner quel message envoyer
+    const char message = DeterminerMessageAEnvoyer(key);
+
+    // Envoyer  message
+    if (!EnvoyerCaractere(sock, message)) {
+      std::cerr << "Failed to send message" << std::endl;
+      break;
+    }
+
+    // Traiter la reponse du serveur
+    continuer = TraiterReponseServeur(sock, message, receivedImage);
+  }
+
+  // Nettoyage
+  FermerFenetres();
   close(sock);
   std::cout << "Client terminated with exit code 0" << std::endl;
   std::cout.flush();
