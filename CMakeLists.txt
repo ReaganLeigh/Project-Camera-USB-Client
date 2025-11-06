@@ -17,10 +17,15 @@ file(GLOB all_SRCS
 
 # Find OpenCV
 find_package(OpenCV REQUIRED)
+
+# Include OpenCV directories
+include_directories(${OpenCV_INCLUDE_DIRS})
+
+# Add executable
 add_executable(${PROJECT_NAME} src/client.cpp)
 
-# Link OpenCV libraries
-#target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
-include_directories(${OpenCV_INCLUDE_DIRS})
-target_link_libraries(client ${OpenCV_LIBRARIES})
-#target_include_directories(${PROJECT_NAME} PRIVATE ${OpenCV_INCLUDE_DIRS})
+# Link OpenCV libraries and filesystem
+target_link_libraries(client 
+    ${OpenCV_LIBRARIES}
+    stdc++fs
+)
