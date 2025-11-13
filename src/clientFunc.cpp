@@ -9,7 +9,6 @@
 
 const int RESOLUTIONS[RESOLUTION_COUNT][2] = {
     {176, 144}, {432, 240}, {800, 600}, {960, 720}};
-
 NetworkManager::NetworkManager() : _sock{-1} {}
 
 NetworkManager::~NetworkManager() {
@@ -88,6 +87,18 @@ bool NetworkManager::RecevoirImage(cv::Mat &image) const {
   return true;
 }
 
+bool NetworkManager::DemanderUneImage() const { return EnvoyerCaractere('c'); }
+
+bool NetworkManager::DemanderArret() const { return EnvoyerCaractere('k'); }
+
+std::optional<cv::Mat> NetworkManager::RecevoirLaPhoto() const {
+  cv::Mat photo;
+  if (RecevoirImage(photo)) {
+    return photo;
+  }
+  return std::nullopt;
+}
+
 int NetworkManager::CreerSocket() const {
   const int sock = socket(AF_INET, SOCK_STREAM, 0);
   if (sock == -1) {
@@ -140,6 +151,15 @@ void DisplayManager::AfficherImage(const cv::Mat &image) const {
 
 int DisplayManager::AttendreTouche() const { return cv::waitKey(KEY_WAIT_MS); }
 
+void DisplayManager::MontrerLaPhoto(const cv::Mat &image) const {
+  AfficherImage(image);
+}
+
+ToucheClavier DisplayManager::EcouterClavier() const {
+  int code = AttendreTouche();
+  return ToucheClavier::Interpreter(code);
+}
+
 ImageManager::ImageManager() : _compteurImages{0} {}
 
 bool ImageManager::CreerRepertoire() const {
@@ -190,6 +210,11 @@ void ImageManager::SauvegarderImage(const cv::Mat &image) {
 
 void ImageManager::ReinitialiserCompteur() { _compteurImages = 0; }
 
+void ImageManager::RecommencerAZero() {
+  ViderRepertoire();
+  ReinitialiserCompteur();
+}
+
 void ResolutionManager::AfficherMenu() {
   std::cout << "\n=== Changement de Résolution ===" << std::endl;
   std::cout << "Appuyez sur une touche dans la fenêtre vidéo:" << std::endl;
@@ -226,11 +251,23 @@ bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
 }
 
 bool ResolutionManager::EstChoixValide(int key) {
-
   return (key >= '0' && key <= '3');
 }
 
 int ResolutionManager::ConvertirChoix(int key) { return key - '0'; }
+
+bool ResolutionManager::ChangerVers(const NetworkManager &network, int choix) {
+  if (!EnvoyerNouvelleResolution(network, choix)) {
+    return false;
+  }
+
+  auto reponseOpt = network.RecevoirCaractere();
+  if (reponseOpt.has_value() && reponseOpt.value() == 'o') {
+    return true;
+  }
+
+  return false;
+}
 
 ProtocolHandler::ProtocolHandler(NetworkManager &network,
                                  DisplayManager &display,
@@ -312,4 +349,40 @@ bool ProtocolHandler::VerifierBouton() {
   }
 
   return (reponseOpt.value() == 'b');
+}
+
+bool ProtocolHandler::RecevoirEtAfficherImage() {
+  auto reponseOpt = _network.RecevoirCaractere();
+
+  if (!reponseOpt.has_value()) {
+    std::cerr << "Erreur: Aucune réponse du serveur" << std::endl;
+    return false;
+  }
+
+  if (reponseOpt.value() != 'o') {
+    std::cerr << "Erreur: Réponse inattendue du serveur" << std::endl;
+    return false;
+  }
+
+  auto photoOpt = _network.RecevoirLaPhoto();
+  if (!photoOpt.has_value()) {
+    std::cerr << "Erreur: Échec de réception de l'image" << std::endl;
+    return false;
+  }
+
+  _display.MontrerLaPhoto(photoOpt.value());
+
+  if (VerifierBouton()) {
+    _imageManager.SauvegarderImage(photoOpt.value());
+  }
+
+  return true;
+}
+
+bool ProtocolHandler::ServeurAConfirme() {
+  auto reponseOpt = _network.RecevoirCaractere();
+  if (!reponseOpt.has_value()) {
+    return false;
+  }
+  return (reponseOpt.value() == 'k');
 }

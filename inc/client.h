@@ -11,6 +11,31 @@ constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr int RESOLUTION_COUNT{4};
 extern const int RESOLUTIONS[RESOLUTION_COUNT][2];
 
+enum class ActionUtilisateur {
+  Continuer,
+  VeutQuitter,
+  VeutChangerResolution,
+  AucuneAction
+};
+
+struct ToucheClavier {
+  int code;
+  ActionUtilisateur action;
+
+  static ToucheClavier Interpreter(int keyCode) {
+    if (keyCode == -1) {
+      return {keyCode, ActionUtilisateur::Continuer};
+    }
+    if (keyCode == 'q' || keyCode == 'Q') {
+      return {keyCode, ActionUtilisateur::VeutQuitter};
+    }
+    if (keyCode == 'r' || keyCode == 'R') {
+      return {keyCode, ActionUtilisateur::VeutChangerResolution};
+    }
+    return {keyCode, ActionUtilisateur::Continuer};
+  }
+};
+
 /// @class NetworkManager
 /// @brief Gère la connexion TCP/IP au serveur et la communication.
 class NetworkManager {
@@ -27,7 +52,6 @@ public:
   /// @brief Envoie un caractère unique au serveur.
   /// @param caractere Le caractère à envoyer
   /// @return true si succès, false sinon
-
   bool EnvoyerCaractere(char caractere) const;
 
   /// @brief Reçoit un caractère unique du serveur (bloquant).
@@ -48,6 +72,10 @@ public:
   /// @param image Référence où stocker l'image reçue
   /// @return true si succès, false sinon
   bool RecevoirImage(cv::Mat &image) const;
+
+  bool DemanderUneImage() const;
+  bool DemanderArret() const;
+  std::optional<cv::Mat> RecevoirLaPhoto() const;
 
 private:
   int _sock;
@@ -94,6 +122,9 @@ public:
   /// @return Le code de la touche pressée, ou -1 si aucune touche
   int AttendreTouche() const;
 
+  void MontrerLaPhoto(const cv::Mat &image) const;
+  ToucheClavier EcouterClavier() const;
+
 private:
   bool _fenetreCreee;
 };
@@ -123,6 +154,7 @@ public:
 
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
+  void RecommencerAZero();
 
 private:
   int _compteurImages;
@@ -152,6 +184,8 @@ public:
   /// @param key Le code de touche ('0' à '3')
   /// @return L'indice correspondant (0 à 3)
   static int ConvertirChoix(int key);
+
+  static bool ChangerVers(const NetworkManager &network, int choix);
 };
 
 /// @class ProtocolHandler
@@ -181,6 +215,9 @@ public:
   /// @brief Vérifie si le bouton a été pressé côté serveur.
   /// @return true si le bouton a été pressé, false sinon
   bool VerifierBouton();
+
+  bool RecevoirEtAfficherImage();
+  bool ServeurAConfirme();
 
 private:
   NetworkManager &_network;

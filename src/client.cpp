@@ -12,7 +12,6 @@ int main() {
 
   NetworkManager networkManager{};
   if (!networkManager.ConnecterAuServeur()) {
-
     std::cerr << "Erreur fatale: Impossible de se connecter au serveur"
               << std::endl;
     return 1;
@@ -22,66 +21,71 @@ int main() {
   displayManager.CreerFenetre();
 
   ProtocolHandler protocolHandler{networkManager, displayManager, imageManager};
+  std::cout << "Début de la surveillance vidéo" << std::endl;
 
-  cv::Mat receivedImage{};
-  bool continuer{true};
-  bool attentChoixResolution{false};
+  cv::Mat photoRecue{};
+  bool continuerLaSurveillance{true};
+  bool enAttenteDeResolution{false};
 
-  while (continuer) {
-    const int key = displayManager.AttendreTouche();
+  while (continuerLaSurveillance) {
+    const ToucheClavier touche = displayManager.EcouterClavier();
+    if (enAttenteDeResolution) {
+      if (ResolutionManager::EstChoixValide(touche.code)) {
+        const int choix = ResolutionManager::ConvertirChoix(touche.code);
 
-    if (attentChoixResolution) {
-
-      if (ResolutionManager::EstChoixValide(key)) {
-        const int choix = ResolutionManager::ConvertirChoix(key);
-        if (!ResolutionManager::EnvoyerNouvelleResolution(networkManager,
-                                                          choix)) {
-          std::cerr << "Erreur: Échec d'envoi de la nouvelle résolution"
-                    << std::endl;
-          break;
-        }
-
-        const auto reponseOpt = networkManager.RecevoirCaractere();
-        if (reponseOpt.has_value() && reponseOpt.value() == 'o') {
-
+        if (ResolutionManager::ChangerVers(networkManager, choix)) {
           std::cout << "Résolution changée avec succès" << std::endl;
-          imageManager.ViderRepertoire();
-          imageManager.ReinitialiserCompteur();
+          imageManager.RecommencerAZero();
         } else {
           std::cerr << "Erreur: Le serveur a refusé le changement de résolution"
                     << std::endl;
         }
 
-        attentChoixResolution = false;
+        enAttenteDeResolution = false;
         continue;
-      } else if (key != -1) {
+      } else if (touche.code != -1) {
         std::cout << "Choix invalide. Utilisez les touches 0, 1, 2 ou 3"
                   << std::endl;
       }
 
-      if (!networkManager.EnvoyerCaractere('c')) {
+      if (!networkManager.DemanderUneImage()) {
         std::cerr << "Erreur: Échec d'envoi de la commande" << std::endl;
         break;
       }
-      continuer = protocolHandler.TraiterReponse('c', receivedImage);
+      continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
       continue;
     }
 
-    char message = protocolHandler.DeterminerMessage(key);
+    switch (touche.action) {
+    case ActionUtilisateur::VeutQuitter:
+      std::cout << "L'utilisateur veut arrêter..." << std::endl;
+      if (!networkManager.DemanderArret()) {
+        std::cerr << "Erreur: Échec d'envoi de la commande d'arrêt"
+                  << std::endl;
+        continuerLaSurveillance = false;
+      } else if (protocolHandler.ServeurAConfirme()) {
+        std::cout << "Arrêt confirmé par le serveur" << std::endl;
+        continuerLaSurveillance = false;
+      }
+      break;
 
-    if (message == 'r') {
+    case ActionUtilisateur::VeutChangerResolution:
+      std::cout << "L'utilisateur veut changer la résolution" << std::endl;
       ResolutionManager::AfficherMenu();
-      attentChoixResolution = true;
-      continue;
-    }
+      enAttenteDeResolution = true;
+      break;
 
-    if (!networkManager.EnvoyerCaractere(message)) {
-      std::cerr << "Erreur: Échec d'envoi de la commande au serveur"
-                << std::endl;
+    case ActionUtilisateur::Continuer:
+    default:
+      if (!networkManager.DemanderUneImage()) {
+        std::cerr << "Erreur: Échec d'envoi de la commande au serveur"
+                  << std::endl;
+        continuerLaSurveillance = false;
+      } else {
+        continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
+      }
       break;
     }
-
-    continuer = protocolHandler.TraiterReponse(message, receivedImage);
   }
 
   std::cout << "Arrêt du client..." << std::endl;
