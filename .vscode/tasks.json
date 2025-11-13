@@ -22,22 +22,6 @@
             "type": "shell",
             "command": "rm -rf build && mkdir -p build && cd build && cmake .. && make"
         },
-        {
-            "label": "Deploy to Odroid and start gdbserver",
-            "isBackground": true,
-            "type": "shell",
-            "command": "sh",
-            "problemMatcher": {
-                "base": "$gcc",
-                "background": {
-                    "activeOnStart": true,
-                    "beginsPattern": "Deploying on Target",
-                    "endsPattern": "Starting gdbserver on Target"
-                }
-            },
-            "args": [
-                "./odroid-deploy-gdbserver.sh"
-            ]
-        }
+        
     ]
 }

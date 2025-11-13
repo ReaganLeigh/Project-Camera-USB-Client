@@ -9,7 +9,6 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/client",
-            "preLaunchTask": "Deploy to Odroid and start gdbserver",
             "args": [],
             "stopAtEntry": true,
             "cwd": "${workspaceFolder}",
