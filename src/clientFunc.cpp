@@ -239,8 +239,7 @@ bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
     return false;
   }
 
-  std::cout << "Demande de changement de résolution envoyée: " << width << "x"
-            << height << std::endl;
+  std::cout << "Nouvelle resolution:" << height << std::endl;
   return true;
 }
 
