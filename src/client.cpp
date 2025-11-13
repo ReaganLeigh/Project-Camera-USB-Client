@@ -35,7 +35,6 @@ int main() {
 
         if (ResolutionManager::ChangerVers(networkManager, choix)) {
           std::cout << "Résolution changée avec succès" << std::endl;
-          imageManager.RecommencerAZero();
         } else {
           std::cerr << "Erreur: Le serveur a refusé le changement de résolution"
                     << std::endl;

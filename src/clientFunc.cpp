@@ -216,8 +216,8 @@ void ImageManager::RecommencerAZero() {
 }
 
 void ResolutionManager::AfficherMenu() {
-  std::cout << "\n=== Changement de Résolution ===" << std::endl;
-  std::cout << "Appuyez sur une touche dans la fenêtre vidéo:" << std::endl;
+  std::cout << "Appuyez sur une touche pour changer la resolution:"
+            << std::endl;
   std::cout << "  0 : 176 x 144" << std::endl;
   std::cout << "  1 : 432 x 240" << std::endl;
   std::cout << "  2 : 800 x 600" << std::endl;
