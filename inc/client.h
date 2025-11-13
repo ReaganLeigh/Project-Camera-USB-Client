@@ -124,6 +124,7 @@ public:
 
   void MontrerLaPhoto(const cv::Mat &image) const;
   ToucheClavier EcouterClavier() const;
+  void AfficherEcranNoir() const;
 
 private:
   bool _fenetreCreee;

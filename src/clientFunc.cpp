@@ -153,6 +153,13 @@ void DisplayManager::MontrerLaPhoto(const cv::Mat &image) const {
   AfficherImage(image);
 }
 
+void DisplayManager::AfficherEcranNoir() const {
+  cv::Mat ecranNoir = cv::Mat::zeros(480, 640, CV_8UC3);
+  cv::putText(ecranNoir, "Lumiere insuffisante", cv::Point(150, 240),
+              cv::FONT_HERSHEY_SIMPLEX, 1.0, cv::Scalar(255, 255, 255), 2);
+  AfficherImage(ecranNoir);
+}
+
 ToucheClavier DisplayManager::EcouterClavier() const {
   int code = AttendreTouche();
   return ToucheClavier::Interpreter(code);
@@ -350,7 +357,21 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
     return false;
   }
 
-  if (reponseOpt.value() != 'o') {
+  char reponse = reponseOpt.value();
+
+  // Gérer le cas de lumière insuffisante
+  if (reponse == 'd') {
+    _display.AfficherEcranNoir();
+    return true; // Continuer mais en mode sombre
+  }
+
+  // Gérer le cas de problème équipement (arrêt d'urgence)
+  if (reponse == 'p') {
+    std::cout << "Fin urgence" << std::endl;
+    return false;
+  }
+
+  if (reponse != 'o') {
     std::cerr << "Réponse inattendue du serveur" << std::endl;
     return false;
   }
