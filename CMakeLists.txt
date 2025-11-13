@@ -22,8 +22,10 @@ find_package(OpenCV REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
 # Add executable
-add_executable(${PROJECT_NAME} src/client.cpp)
-
+add_executable(client 
+    src/client.cpp                
+    src/clientFunc.cpp      
+)
 # Link OpenCV libraries and filesystem
 target_link_libraries(client 
     ${OpenCV_LIBRARIES}
