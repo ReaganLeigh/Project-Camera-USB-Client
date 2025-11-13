@@ -28,12 +28,12 @@ bool NetworkManager::ConnecterAuServeur() {
   servAddr.sin_port = htons(SERVER_PORT);
 
   if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
-    std::cerr << "Erreur: Adresse IP invalide: " << SERVER_IP << std::endl;
+    std::cerr << "Adresse IP invalide: " << SERVER_IP << std::endl;
     return false;
   }
 
   if (connect(_sock, (sockaddr *)&servAddr, sizeof(servAddr)) < 0) {
-    std::cerr << "Erreur: Échec de connexion au serveur " << SERVER_IP << ":"
+    std::cerr << "Échec de connexion au serveur " << SERVER_IP << ":"
               << SERVER_PORT << std::endl;
     return false;
   }
@@ -71,16 +71,14 @@ bool NetworkManager::RecevoirImage(cv::Mat &image) const {
   int imageSize{0};
 
   if (!RecevoirMetadonnees(rows, cols, type, imageSize)) {
-    std::cerr << "Erreur: Échec de réception des métadonnées de l'image"
-              << std::endl;
+    std::cerr << "Échec de réception des métadonnées de l'image" << std::endl;
     return false;
   }
 
   image = cv::Mat(rows, cols, type);
 
   if (!RecevoirDonneesImage(image, imageSize)) {
-    std::cerr << "Erreur: Échec de réception des données de l'image"
-              << std::endl;
+    std::cerr << "Échec de réception des données de l'image" << std::endl;
     return false;
   }
 
@@ -102,7 +100,7 @@ std::optional<cv::Mat> NetworkManager::RecevoirLaPhoto() const {
 int NetworkManager::CreerSocket() const {
   const int sock = socket(AF_INET, SOCK_STREAM, 0);
   if (sock == -1) {
-    std::cerr << "Erreur: Échec de création du socket" << std::endl;
+    std::cerr << "Échec de création du socket" << std::endl;
   }
   return sock;
 }
@@ -168,8 +166,7 @@ bool ImageManager::CreerRepertoire() const {
       std::cout << "Répertoire 'images' créé" << std::endl;
       return true;
     } else {
-      std::cerr << "Erreur: Échec de création du répertoire 'images'"
-                << std::endl;
+      std::cerr << "Échec de création du répertoire 'images'" << std::endl;
       return false;
     }
   }
@@ -190,8 +187,7 @@ bool ImageManager::ViderRepertoire() const {
     }
     return true;
   } catch (const std::exception &e) {
-    std::cerr << "Erreur: Échec de vidage du répertoire: " << e.what()
-              << std::endl;
+    std::cerr << "Échec de vidage du répertoire: " << e.what() << std::endl;
     return false;
   }
 }
@@ -203,8 +199,7 @@ void ImageManager::SauvegarderImage(const cv::Mat &image) {
     std::cout << "Image sauvegardée: " << filename << std::endl;
     _compteurImages++;
   } else {
-    std::cerr << "Erreur: Échec de sauvegarde de l'image: " << filename
-              << std::endl;
+    std::cerr << "Échec de sauvegarde de l'image: " << filename << std::endl;
   }
 }
 
@@ -216,12 +211,12 @@ void ImageManager::RecommencerAZero() {
 }
 
 void ResolutionManager::AfficherMenu() {
-  std::cout << "Appuyez sur une touche pour changer la resolution:"
-            << std::endl;
+  std::cout << "Options de resolutions:" << std::endl;
   std::cout << "  0 : 176 x 144" << std::endl;
   std::cout << "  1 : 432 x 240" << std::endl;
   std::cout << "  2 : 800 x 600" << std::endl;
   std::cout << "  3 : 960 x 720" << std::endl;
+  std::cout << "  Faites votre chois : " << std::endl;
 }
 
 bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
@@ -230,18 +225,17 @@ bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
   const int height = RESOLUTIONS[choix][1];
 
   if (!network.EnvoyerCaractere('r')) {
-    std::cerr << "Erreur: Échec d'envoi de la commande de résolution"
-              << std::endl;
+    std::cerr << "Échec d'envoi de la commande de résolution" << std::endl;
     return false;
   }
 
   if (!network.EnvoyerEntier(width)) {
-    std::cerr << "Erreur: Échec d'envoi de la largeur" << std::endl;
+    std::cerr << "Échec d'envoi de la largeur" << std::endl;
     return false;
   }
 
   if (!network.EnvoyerEntier(height)) {
-    std::cerr << "Erreur: Échec d'envoi de la hauteur" << std::endl;
+    std::cerr << "Échec d'envoi de la hauteur" << std::endl;
     return false;
   }
 
@@ -289,7 +283,7 @@ bool ProtocolHandler::TraiterReponse(char messageEnvoye,
   const auto reponseOpt = _network.RecevoirCaractere();
 
   if (!reponseOpt.has_value()) {
-    std::cerr << "Erreur: Aucune réponse du serveur" << std::endl;
+    std::cerr << "Aucune réponse du serveur" << std::endl;
     return false;
   }
 
@@ -311,12 +305,11 @@ bool ProtocolHandler::TraiterReponse(char messageEnvoye,
         }
         return true;
       } else {
-        std::cerr << "Erreur: Échec de réception de l'image" << std::endl;
+        std::cerr << "Échec de réception de l'image" << std::endl;
         return false;
       }
     } else {
-      std::cerr << "Erreur: Réponse inattendue du serveur: " << reponse
-                << std::endl;
+      std::cerr << "Réponse inattendue du serveur: " << reponse << std::endl;
       return false;
     }
   }
@@ -327,7 +320,7 @@ bool ProtocolHandler::TraiterReponse(char messageEnvoye,
                 << std::endl;
       return true;
     } else {
-      std::cerr << "Erreur: Échec du changement de résolution" << std::endl;
+      std::cerr << "Échec du changement de résolution" << std::endl;
       return false;
     }
   }
@@ -337,9 +330,8 @@ bool ProtocolHandler::TraiterReponse(char messageEnvoye,
 
 bool ProtocolHandler::VerifierBouton() {
   if (!_network.EnvoyerCaractere('b')) {
-    std::cerr
-        << "Erreur: Échec d'envoi de la commande de vérification du bouton"
-        << std::endl;
+    std::cerr << "Échec d'envoi de la commande de vérification du bouton"
+              << std::endl;
     return false;
   }
 
@@ -355,18 +347,18 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
   auto reponseOpt = _network.RecevoirCaractere();
 
   if (!reponseOpt.has_value()) {
-    std::cerr << "Erreur: Aucune réponse du serveur" << std::endl;
+    std::cerr << "Aucune réponse du serveur" << std::endl;
     return false;
   }
 
   if (reponseOpt.value() != 'o') {
-    std::cerr << "Erreur: Réponse inattendue du serveur" << std::endl;
+    std::cerr << "Réponse inattendue du serveur" << std::endl;
     return false;
   }
 
   auto photoOpt = _network.RecevoirLaPhoto();
   if (!photoOpt.has_value()) {
-    std::cerr << "Erreur: Échec de réception de l'image" << std::endl;
+    std::cerr << "Échec de réception de l'image" << std::endl;
     return false;
   }
 
