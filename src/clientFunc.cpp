@@ -216,7 +216,7 @@ void ResolutionManager::AfficherMenu() {
   std::cout << "  1 : 432 x 240" << std::endl;
   std::cout << "  2 : 800 x 600" << std::endl;
   std::cout << "  3 : 960 x 720" << std::endl;
-  std::cout << "  Faites votre chois : " << std::endl;
+  std::cout << "  Faites votre choix: " << std::endl;
 }
 
 bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
