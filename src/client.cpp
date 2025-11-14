@@ -78,6 +78,6 @@ int main() {
     }
   }
 
-  std::cout << "Arrêt demande" << std::endl;
+  std::cout << "Arrêt demandé" << std::endl;
   return 0;
 }
