@@ -20,8 +20,7 @@ void ResolutionManager::AfficherMenu() {
 }
 
 bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
-                                 const int RESOLUTIONS[RESOLUTION_COUNT][2] = {
-    {176, 144}, {432, 240}, {800, 600}, {960, 720}};
+                                                  int choix) {
   const int width = RESOLUTIONS[choix][0];
   const int height = RESOLUTIONS[choix][1];
 
@@ -40,7 +39,7 @@ bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
     return false;
   }
 
-  std::cout << "Nouvelle resolution:" << height << std::endl;
+  std::cout << "Nouvelle resolution: " << width << "x" << height << std::endl;
   return true;
 }
 
