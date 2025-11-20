@@ -1,3 +1,11 @@
+/// @file client.h
+/// @brief Déclarations des classes et structures pour le client de surveillance
+/// vidéo
+/// @authors Reagan Li et Gabriel Suarez Munix
+/// @date 2025/11/20
+/// @note Système de surveillance vidéo client-serveur utilisant TCP/IP et
+/// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
+/// en temps reels.
 #include <opencv2/opencv.hpp>
 #include <optional>
 #include <string>
