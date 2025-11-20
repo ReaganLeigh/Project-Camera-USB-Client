@@ -11,17 +11,34 @@ constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr int RESOLUTION_COUNT{4};
 extern const int RESOLUTIONS[RESOLUTION_COUNT][2];
 
+/// @enum ActionUtilisateur
+/// @brief Énumération des actions possibles de l'utilisateur
 enum class ActionUtilisateur {
+  /// @brief Continue la surveillance normale
   Continuer,
+
+  /// @brief Demande l'arrêt du système
   VeutQuitter,
+
+  /// @brief Demande un changement de résolution
   VeutChangerResolution,
+
+  /// @brief Aucune action détectée
   AucuneAction
 };
 
+/// @struct ToucheClavier
+/// @brief Représente une touche pressée et l'action associée
 struct ToucheClavier {
+  /// @brief Code de la touche pressée
   int code;
+
+  /// @brief Action correspondante
   ActionUtilisateur action;
 
+  /// @brief Interprète un code de touche en action utilisateur
+  /// @param keyCode Le code de la touche à interpréter
+  /// @return Structure ToucheClavier avec le code et l'action
   static ToucheClavier Interpreter(int keyCode) {
     if (keyCode == -1) {
       return {keyCode, ActionUtilisateur::Continuer};
@@ -40,9 +57,19 @@ struct ToucheClavier {
 /// @brief Gère la connexion TCP/IP au serveur et la communication.
 class NetworkManager {
 public:
+  /// @brief Constructeur par défaut
   NetworkManager();
+
+  /// @brief Destructeur - ferme le socket
   ~NetworkManager();
+
+  /// @brief Constructeur de copie supprimé
+  /// @param other Référence vers l'objet à copier
   NetworkManager(const NetworkManager &) = delete;
+
+  /// @brief Opérateur d'assignation supprimé
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers NetworkManager
   NetworkManager &operator=(const NetworkManager &) = delete;
 
   /// @brief Crée le socket et se connecte au serveur.
@@ -73,11 +100,20 @@ public:
   /// @return true si succès, false sinon
   bool RecevoirImage(cv::Mat &image) const;
 
+  /// @brief Envoie la commande 'c' pour demander une image
+  /// @return true si succès, false sinon
   bool DemanderUneImage() const;
+
+  /// @brief Envoie la commande 'k' pour demander l'arrêt
+  /// @return true si succès, false sinon
   bool DemanderArret() const;
+
+  /// @brief Reçoit une photo du serveur
+  /// @return L'image reçue, ou std::nullopt si erreur
   std::optional<cv::Mat> RecevoirLaPhoto() const;
 
 private:
+  /// @brief Descripteur du socket TCP
   int _sock;
 
   /// @brief Crée le socket TCP.
@@ -104,11 +140,19 @@ private:
 /// @brief Gère la fenêtre OpenCV et l'affichage des images.
 class DisplayManager {
 public:
-  /// @brief Default Constructor
+  /// @brief Constructeur par défaut
   DisplayManager();
-  /// @brief Default Destructor
+
+  /// @brief Destructeur - ferme la fenêtre OpenCV
   ~DisplayManager();
+
+  /// @brief Constructeur de copie supprimé
+  /// @param other Référence vers l'objet à copier
   DisplayManager(const DisplayManager &) = delete;
+
+  /// @brief Opérateur d'assignation supprimé
+  /// @param other Référence vers l'objet à assigner
+  /// @return Référence vers DisplayManager
   DisplayManager &operator=(const DisplayManager &) = delete;
 
   /// @brief Crée la fenêtre d'affichage.
@@ -122,11 +166,19 @@ public:
   /// @return Le code de la touche pressée, ou -1 si aucune touche
   int AttendreTouche() const;
 
+  /// @brief Montre l'image
+  /// @param image L'image a montrer
   void MontrerLaPhoto(const cv::Mat &image) const;
+
+  /// @brief Écoute le clavier et retourne la touche interprétée
+  /// @return Structure ToucheClavier avec le code et l'action
   ToucheClavier EcouterClavier() const;
+
+  /// @brief Affiche un écran noir avec message "Lumiere insuffisante"
   void AfficherEcranNoir() const;
 
 private:
+  /// @brief Indique si la fenêtre a été créée
   bool _fenetreCreee;
 };
 
@@ -136,7 +188,7 @@ private:
 /// fichiers.
 class ImageManager {
 public:
-  /// @brief Default Constructor
+  /// @brief Constructeur par défaut
   ImageManager();
 
   /// @brief Crée le répertoire images s'il n'existe pas.
@@ -155,9 +207,12 @@ public:
 
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
+
+  /// @brief Vide le répertoire et réinitialise le compteur
   void RecommencerAZero();
 
 private:
+  /// @brief Compteur pour nommer les images (image-N.png)
   int _compteurImages;
 };
 
@@ -186,6 +241,10 @@ public:
   /// @return L'indice correspondant (0 à 3)
   static int ConvertirChoix(int key);
 
+  /// @brief Change la résolution de la caméra
+  /// @param network Référence vers le gestionnaire réseau
+  /// @param choix L'indice de résolution choisi (0-3)
+  /// @return true si succès, false sinon
   static bool ChangerVers(const NetworkManager &network, int choix);
 };
 
@@ -217,11 +276,21 @@ public:
   /// @return true si le bouton a été pressé, false sinon
   bool VerifierBouton();
 
+  /// @brief Reçoit et affiche une image avec gestion des modes spéciaux
+  /// @return true pour continuer, false pour arrêter
   bool RecevoirEtAfficherImage();
+
+  /// @brief Vérifie si le serveur a confirmé l'arrêt
+  /// @return true si confirmation reçue, false sinon
   bool ServeurAConfirme();
 
 private:
+  /// @brief Référence vers le gestionnaire réseau
   NetworkManager &_network;
+
+  /// @brief Référence vers le gestionnaire d'affichage
   DisplayManager &_display;
+
+  /// @brief Référence vers le gestionnaire d'images
   ImageManager &_imageManager;
 };
