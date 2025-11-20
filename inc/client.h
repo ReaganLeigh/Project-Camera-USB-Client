@@ -11,17 +11,34 @@ constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr int RESOLUTION_COUNT{4};
 extern const int RESOLUTIONS[RESOLUTION_COUNT][2];
 
+/// @enum ActionUtilisateur
+/// @brief Actions possibles que l'utilisateur peut effectuer via le clavier
 enum class ActionUtilisateur {
+  /// @brief Continuer la surveillance normale
   Continuer,
+
+  /// @brief Demander l'arrêt du système
   VeutQuitter,
+
+  /// @brief Changer la résolution de la caméra
   VeutChangerResolution,
+
+  /// @brief Aucune action particulière
   AucuneAction
 };
 
+/// @struct ToucheClavier
+/// @brief Représente une touche clavier avec son code et l'action associée
 struct ToucheClavier {
+  /// @brief Code de la touche pressée
   int code;
+
+  /// @brief Action à effectuer
   ActionUtilisateur action;
 
+  /// @brief Interprète un code de touche et le convertit en action
+  /// @param keyCode Le code de la touche à interpréter (-1 si aucune touche)
+  /// @return Structure ToucheClavier contenant le code et l'action associée
   static ToucheClavier Interpreter(int keyCode) {
     if (keyCode == -1) {
       return {keyCode, ActionUtilisateur::Continuer};
@@ -40,9 +57,13 @@ struct ToucheClavier {
 /// @brief Gère la connexion TCP/IP au serveur et la communication.
 class NetworkManager {
 public:
+  /// @brief Constructeur par défaut.
   NetworkManager();
+  /// @brief Destructeur par défaut.
   ~NetworkManager();
+
   NetworkManager(const NetworkManager &) = delete;
+
   NetworkManager &operator=(const NetworkManager &) = delete;
 
   /// @brief Crée le socket et se connecte au serveur.
@@ -73,8 +94,16 @@ public:
   /// @return true si succès, false sinon
   bool RecevoirImage(cv::Mat &image) const;
 
+  /// @brief Envoie la commande 'c' pour demander une image.
+  /// @return true si succès, false sinon
   bool DemanderUneImage() const;
+
+  /// @brief Envoie la commande 'k' pour demander l'arrêt.
+  /// @return true si succès, false sinon
   bool DemanderArret() const;
+
+  /// @brief Reçoit une photo complète du serveur.
+  /// @return L'image reçue, ou std::nullopt si erreur
   std::optional<cv::Mat> RecevoirLaPhoto() const;
 
 private:
@@ -108,7 +137,9 @@ public:
   DisplayManager();
   /// @brief Default Destructor
   ~DisplayManager();
+
   DisplayManager(const DisplayManager &) = delete;
+
   DisplayManager &operator=(const DisplayManager &) = delete;
 
   /// @brief Crée la fenêtre d'affichage.
@@ -122,8 +153,15 @@ public:
   /// @return Le code de la touche pressée, ou -1 si aucune touche
   int AttendreTouche() const;
 
+  /// @brief Affiche une photo dans la fenêtre.
+  /// @param image L'image à afficher
   void MontrerLaPhoto(const cv::Mat &image) const;
+
+  /// @brief Écoute le clavier et retourne l'action utilisateur associée.
+  /// @return Structure ToucheClavier contenant le code et l'action
   ToucheClavier EcouterClavier() const;
+
+  /// @brief Affiche un écran noir avec le message "Lumiere insuffisante".
   void AfficherEcranNoir() const;
 
 private:
@@ -155,6 +193,8 @@ public:
 
   /// @brief Réinitialise le compteur d'images à 0.
   void ReinitialiserCompteur();
+
+  /// @brief Vide le répertoire et réinitialise le compteur à 0.
   void RecommencerAZero();
 
 private:
@@ -186,6 +226,10 @@ public:
   /// @return L'indice correspondant (0 à 3)
   static int ConvertirChoix(int key);
 
+  /// @brief Envoie la nouvelle résolution au serveur et attend confirmation.
+  /// @param network Référence vers le gestionnaire réseau
+  /// @param choix L'indice de résolution choisi (0-3)
+  /// @return true si le serveur confirme, false sinon
   static bool ChangerVers(const NetworkManager &network, int choix);
 };
 
@@ -217,7 +261,13 @@ public:
   /// @return true si le bouton a été pressé, false sinon
   bool VerifierBouton();
 
+  /// @brief Reçoit une image du serveur et l'affiche, gère les messages
+  /// spéciaux.
+  /// @return true pour continuer, false pour arrêter
   bool RecevoirEtAfficherImage();
+
+  /// @brief Attend la confirmation d'arrêt du serveur.
+  /// @return true si le serveur a confirmé, false sinon
   bool ServeurAConfirme();
 
 private:
