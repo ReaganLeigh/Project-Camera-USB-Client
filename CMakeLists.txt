@@ -25,6 +25,10 @@ include_directories(${OpenCV_INCLUDE_DIRS})
 add_executable(client 
     src/client.cpp                
     src/clientFunc.cpp      
+    src/clientDisplayManager.cpp
+    src/clientNetworkManager.cpp
+    src/clientResolutionManager.cpp
+    src/clientImageManager.cpp
 )
 # Link OpenCV libraries and filesystem
 target_link_libraries(client 
