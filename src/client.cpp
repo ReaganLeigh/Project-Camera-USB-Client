@@ -48,6 +48,11 @@ int main() {
                   << std::endl;
       }
 
+      if (!networkManager.DemanderUneImage()) {
+        std::cerr << "Échec d'envoi de la commande" << std::endl;
+        break;
+      }
+      continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
       continue;
     }
 
