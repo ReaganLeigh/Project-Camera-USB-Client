@@ -24,11 +24,6 @@ bool ResolutionManager::EnvoyerNouvelleResolution(const NetworkManager &network,
   const int width = RESOLUTIONS[choix][0];
   const int height = RESOLUTIONS[choix][1];
 
-  if (!network.EnvoyerCaractere('r')) {
-    std::cerr << "Échec d'envoi de la commande de résolution" << std::endl;
-    return false;
-  }
-
   if (!network.EnvoyerEntier(width)) {
     std::cerr << "Échec d'envoi de la largeur" << std::endl;
     return false;
