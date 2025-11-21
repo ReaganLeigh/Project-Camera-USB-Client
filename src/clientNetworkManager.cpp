@@ -7,7 +7,6 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-
 NetworkManager::NetworkManager() : _sock{-1} {}
 
 NetworkManager::~NetworkManager() {

@@ -69,8 +69,21 @@ int main() {
       break;
 
     case ActionUtilisateur::VeutChangerResolution:
-      ResolutionManager::AfficherMenu();
-      enAttenteDeResolution = true;
+      if (!networkManager.EnvoyerCaractere('r')) {
+        std::cerr << "Échec d'envoi de la commande de résolution" << std::endl;
+        continuerLaSurveillance = false;
+      } else {
+        auto reponseOpt = networkManager.RecevoirCaractere();
+        if (!reponseOpt.has_value()) {
+          std::cerr << "Aucune réponse du serveur" << std::endl;
+          continuerLaSurveillance = false;
+        } else if (reponseOpt.value() == 'd') {
+          displayManager.AfficherEcranNoir();
+        } else if (reponseOpt.value() == 'o') {
+          ResolutionManager::AfficherMenu();
+          enAttenteDeResolution = true;
+        }
+      }
       break;
 
     case ActionUtilisateur::Continuer:
