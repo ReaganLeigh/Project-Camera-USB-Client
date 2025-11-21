@@ -25,6 +25,13 @@ int main() {
   bool enAttenteDeResolution{false};
 
   while (continuerLaSurveillance) {
+    int status;
+    pid_t terminatedPid = waitpid(-1, &status, WNOHANG);
+    if (terminatedPid > 0) {
+      std::cout << "Processus enfant terminé (PID=" << terminatedPid << ")"
+                << std::endl;
+    }
+
     const ToucheClavier touche = displayManager.EcouterClavier();
     if (enAttenteDeResolution) {
       if (ResolutionManager::EstChoixValide(touche.code)) {
