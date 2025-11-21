@@ -43,17 +43,11 @@ int main() {
         }
 
         enAttenteDeResolution = false;
-        continue;
       } else if (touche.code != -1) {
         std::cout << "Choix invalide. Utiliser les touches 0, 1, 2 ou 3"
                   << std::endl;
       }
 
-      if (!networkManager.DemanderUneImage()) {
-        std::cerr << "Échec d'envoi de la commande" << std::endl;
-        break;
-      }
-      continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
       continue;
     }
 
