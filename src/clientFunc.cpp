@@ -7,8 +7,6 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-
-
 ProtocolHandler::ProtocolHandler(NetworkManager &network,
                                  DisplayManager &display,
                                  ImageManager &imageManager)
@@ -86,7 +84,37 @@ bool ProtocolHandler::VerifierBouton() {
     return false;
   }
 
-  return (reponseOpt.value() == 'b');
+  if (reponseOpt.value() == 'b') {
+    std::cout << "Bouton pressé détecté!" << std::endl;
+
+    auto photoOpt = _network.RecevoirLaPhoto();
+    if (!photoOpt.has_value()) {
+      std::cerr << "Échec de réception de l'image pour analyse QR" << std::endl;
+      return false;
+    }
+
+    cv::Mat imageAAnalyser = photoOpt.value();
+
+    _imageManager.SauvegarderImage(imageAAnalyser);
+
+    pid_t pid = fork();
+
+    if (pid < 0) {
+      std::cerr << "Échec du fork()" << std::endl;
+      return false;
+    }
+
+    if (pid == 0) {
+      exit(AuthenticationManager::ProcessusEnfantAuthentification(
+          imageAAnalyser));
+    }
+
+    std::cout << "Processus enfant créé (PID=" << pid
+              << ") pour authentification" << std::endl;
+    return true;
+  }
+
+  return false;
 }
 
 bool ProtocolHandler::RecevoirEtAfficherImage() {
@@ -99,13 +127,11 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
 
   char reponse = reponseOpt.value();
 
-  // Gérer le cas de lumière insuffisante
   if (reponse == 'd') {
     _display.AfficherEcranNoir();
-    return true; // Continuer mais en mode sombre
+    return true;
   }
 
-  // Gérer le cas de problème équipement (arrêt d'urgence)
   if (reponse == 'p') {
     std::cout << "Fin urgence" << std::endl;
     return false;
@@ -124,9 +150,7 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
 
   _display.MontrerLaPhoto(photoOpt.value());
 
-  if (VerifierBouton()) {
-    _imageManager.SauvegarderImage(photoOpt.value());
-  }
+  VerifierBouton();
 
   return true;
 }
