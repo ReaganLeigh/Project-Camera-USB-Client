@@ -87,6 +87,12 @@ bool ProtocolHandler::VerifierBouton() {
   if (reponseOpt.value() == 'b') {
     std::cout << "Bouton pressé détecté!" << std::endl;
 
+    auto confirmationOpt = _network.RecevoirCaractere();
+    if (!confirmationOpt.has_value() || confirmationOpt.value() != 'o') {
+      std::cerr << "Échec de confirmation pour l'image QR" << std::endl;
+      return false;
+    }
+
     auto photoOpt = _network.RecevoirLaPhoto();
     if (!photoOpt.has_value()) {
       std::cerr << "Échec de réception de l'image pour analyse QR" << std::endl;
