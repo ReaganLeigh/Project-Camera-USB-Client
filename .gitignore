@@ -3,3 +3,5 @@ Build/
 doxygen/
 build/
 2/
+.vscode/
+auth.txt
