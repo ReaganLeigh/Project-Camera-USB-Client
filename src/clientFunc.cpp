@@ -12,56 +12,6 @@ ProtocolHandler::ProtocolHandler(NetworkManager &network,
                                  ImageManager &imageManager)
     : _network{network}, _display{display}, _imageManager{imageManager} {}
 
-bool ProtocolHandler::TraiterReponse(char messageEnvoye,
-                                     cv::Mat &receivedImage) {
-  const auto reponseOpt = _network.RecevoirCaractere();
-
-  if (!reponseOpt.has_value()) {
-    std::cerr << "Aucune réponse du serveur" << std::endl;
-    return false;
-  }
-
-  const char reponse = reponseOpt.value();
-
-  if (messageEnvoye == 'k') {
-    if (reponse == 'k') {
-      std::cout << "Arrêt confirmé par le serveur" << std::endl;
-      return false;
-    }
-  }
-
-  if (messageEnvoye == 'c') {
-    if (reponse == 'o') {
-      if (_network.RecevoirImage(receivedImage)) {
-        _display.AfficherImage(receivedImage);
-        if (VerifierBouton()) {
-          _imageManager.SauvegarderImage(receivedImage);
-        }
-        return true;
-      } else {
-        std::cerr << "Échec de réception de l'image" << std::endl;
-        return false;
-      }
-    } else {
-      std::cerr << "Réponse inattendue du serveur: " << reponse << std::endl;
-      return false;
-    }
-  }
-
-  if (messageEnvoye == 'r') {
-    if (reponse == 'o') {
-      std::cout << "Changement de résolution confirmé par le serveur"
-                << std::endl;
-      return true;
-    } else {
-      std::cerr << "Échec du changement de résolution" << std::endl;
-      return false;
-    }
-  }
-
-  return true;
-}
-
 bool ProtocolHandler::VerifierBouton() {
   if (!_network.EnvoyerCaractere('b')) {
     std::cerr << "Échec d'envoi de la commande de vérification du bouton"
