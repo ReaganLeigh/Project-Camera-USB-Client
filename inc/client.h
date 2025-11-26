@@ -1,11 +1,12 @@
 /// @file client.h
-/// @brief Déclarations des classes et structures pour le client de surveillance
-/// vidéo
+/// @brief En-tête principal du client de surveillance vidéo
 /// @authors Reagan Li et Gabriel Suarez Muniz
 /// @date 2025/11/20
-/// @note Système de surveillance vidéo client-serveur utilisant TCP/IP et
-/// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
-/// en temps reels.
+/// @note Le client se connecte au serveur Odroid-C2 pour recevoir des images en
+/// temps réel. Ce fichier contient les types partagés
+/// (ActionUtilisateur,ToucheClavier) et les classes centrales
+/// (DisplayManager,ProtocolHandler). Les autres gestionnaires sont definis dans
+/// leurs propres fichiers headers.
 
 #include "clientAuthenticationManager.h"
 #include "clientDisplayManager.h"
