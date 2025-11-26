@@ -85,8 +85,6 @@ bool ProtocolHandler::VerifierBouton() {
   }
 
   if (reponseOpt.value() == 'b') {
-    std::cout << "Bouton pesé" << std::endl;
-
     auto confirmationOpt = _network.RecevoirCaractere();
     if (!confirmationOpt.has_value() || confirmationOpt.value() != 'o') {
       std::cerr << "Échec de confirmation pour l'image QR" << std::endl;
