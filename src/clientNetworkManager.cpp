@@ -36,8 +36,6 @@ bool NetworkManager::ConnecterAuServeur() {
     return false;
   }
 
-  std::cout << "Connecté au serveur " << SERVER_IP << ":" << SERVER_PORT
-            << std::endl;
   return true;
 }
 
