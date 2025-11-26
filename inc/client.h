@@ -298,11 +298,6 @@ public:
   ProtocolHandler(NetworkManager &network, DisplayManager &display,
                   ImageManager &imageManager);
 
-  /// @brief Détermine le message à envoyer selon la touche pressée.
-  /// @param key Le code de touche reçu
-  /// @return Le caractère de commande ('c', 'k', 'r')
-  char DeterminerMessage(int key) const;
-
   /// @brief Traite la réponse du serveur selon le message envoyé.
   /// @param messageEnvoye Le message qui a été envoyé
   /// @param receivedImage Référence où stocker l'image reçue

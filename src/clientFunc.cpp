@@ -12,16 +12,6 @@ ProtocolHandler::ProtocolHandler(NetworkManager &network,
                                  ImageManager &imageManager)
     : _network{network}, _display{display}, _imageManager{imageManager} {}
 
-char ProtocolHandler::DeterminerMessage(int key) const {
-  if (key == -1)
-    return 'c';
-  if (key == 'q' || key == 'Q')
-    return 'k';
-  if (key == 'r' || key == 'R')
-    return 'r';
-  return 'c';
-}
-
 bool ProtocolHandler::TraiterReponse(char messageEnvoye,
                                      cv::Mat &receivedImage) {
   const auto reponseOpt = _network.RecevoirCaractere();
