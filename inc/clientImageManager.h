@@ -1,6 +1,6 @@
 /// @file clientImageManager.h
 /// @brief Déclaration de la classe ImageManager pour le client
-/// @authors Reagan Li et Gabriel Suarez Munix
+/// @authors Reagan Li et Gabriel Suarez Muniz
 /// @date 2025/11/26
 
 #include <opencv2/opencv.hpp>
