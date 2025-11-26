@@ -85,7 +85,7 @@ bool ProtocolHandler::VerifierBouton() {
   }
 
   if (reponseOpt.value() == 'b') {
-    std::cout << "Bouton pressé détecté!" << std::endl;
+    std::cout << "Bouton pesé" << std::endl;
 
     auto confirmationOpt = _network.RecevoirCaractere();
     if (!confirmationOpt.has_value() || confirmationOpt.value() != 'o') {
@@ -100,11 +100,9 @@ bool ProtocolHandler::VerifierBouton() {
     }
 
     cv::Mat imageAAnalyser = photoOpt.value();
-
     _imageManager.SauvegarderImage(imageAAnalyser);
 
     pid_t pid = fork();
-
     if (pid < 0) {
       std::cerr << "Échec du fork()" << std::endl;
       return false;
@@ -115,8 +113,6 @@ bool ProtocolHandler::VerifierBouton() {
           imageAAnalyser));
     }
 
-    std::cout << "Processus enfant créé (PID=" << pid
-              << ") pour authentification" << std::endl;
     return true;
   }
 
@@ -139,7 +135,7 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
   }
 
   if (reponse == 'p') {
-    std::cout << "Fin urgence" << std::endl;
+    std::cout << "Probleme d'equipement" << std::endl;
     return false;
   }
 
@@ -155,7 +151,6 @@ bool ProtocolHandler::RecevoirEtAfficherImage() {
   }
 
   _display.MontrerLaPhoto(photoOpt.value());
-
   VerifierBouton();
 
   return true;

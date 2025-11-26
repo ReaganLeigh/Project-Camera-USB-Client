@@ -30,7 +30,6 @@ AuthenticationManager::AnalyserQRCode(const cv::Mat &image) {
   if (result > 0) {
     for (zbar::Image::SymbolIterator symbol = zbarImage.symbol_begin();
          symbol != zbarImage.symbol_end(); ++symbol) {
-
       std::string data = symbol->get_data();
       return data;
     }
@@ -43,6 +42,7 @@ bool AuthenticationManager::ValiderCredentials(const std::string &credentials) {
   std::ifstream authFile(AUTH_FILE);
 
   if (!authFile.is_open()) {
+    std::cerr << "Impossible d'ouvrir " << AUTH_FILE << std::endl;
     return false;
   }
 
@@ -63,6 +63,7 @@ bool AuthenticationManager::ValiderCredentials(const std::string &credentials) {
 int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
   int authSocket = socket(AF_INET, SOCK_STREAM, 0);
   if (authSocket == -1) {
+    std::cerr << "Échec de création du socket" << std::endl;
     return 1;
   }
 
@@ -71,19 +72,19 @@ int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
   servAddr.sin_port = htons(AUTH_PORT);
 
   if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
+    std::cerr << "Adresse IP invalide" << std::endl;
     close(authSocket);
     return 1;
   }
 
-  std::cout << "Connexion au serveur sur port " << AUTH_PORT << "..."
-            << std::endl;
-
   if (connect(authSocket, (sockaddr *)&servAddr, sizeof(servAddr)) < 0) {
+    std::cerr << "Échec de connexion au port " << AUTH_PORT << std::endl;
     close(authSocket);
     return 1;
   }
 
   if (send(authSocket, &resultat, 1, 0) != 1) {
+    std::cerr << "Échec d'envoi du résultat" << std::endl;
     close(authSocket);
     return 1;
   }

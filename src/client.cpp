@@ -26,9 +26,7 @@ int main() {
 
   while (continuerLaSurveillance) {
     int status;
-    pid_t terminatedPid = waitpid(-1, &status, WNOHANG); ///
-    if (terminatedPid > 0) {                             ///
-    } ///
+    waitpid(-1, &status, WNOHANG);
 
     const ToucheClavier touche = displayManager.EcouterClavier();
     if (enAttenteDeResolution) {
