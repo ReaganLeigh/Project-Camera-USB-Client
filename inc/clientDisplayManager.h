@@ -8,7 +8,6 @@
 constexpr int KEY_WAIT_MS{30};
 constexpr const char *WINDOW_NAME{"Surveillance vidéo"};
 
-// Forward declarations
 enum class ActionUtilisateur;
 struct ToucheClavier;
 
