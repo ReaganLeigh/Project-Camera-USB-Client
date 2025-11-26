@@ -1,7 +1,7 @@
 /// @file clientDisplayManager.h
 /// @brief Déclaration de la classe DisplayManager pour le client
 /// @authors Reagan Li et Gabriel Suarez Muniz
-/// @date 2025/11/20
+/// @date 2025/11/26
 
 #include <opencv2/opencv.hpp>
 

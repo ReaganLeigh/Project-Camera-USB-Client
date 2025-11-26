@@ -1,11 +1,8 @@
-/// @file client.h
-/// @brief Déclarations des classes et structures pour le client de surveillance
-/// vidéo
+/// @file clientNetworkManager.h
+/// @brief Déclaration de la classe NetworkManager pour le client
 /// @authors Reagan Li et Gabriel Suarez Muniz
-/// @date 2025/11/20
-/// @note Système de surveillance vidéo client-serveur utilisant TCP/IP et
-/// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
-/// en temps reels.
+/// @date 2025/11/26
+
 #include <opencv2/opencv.hpp>
 #include <optional>
 

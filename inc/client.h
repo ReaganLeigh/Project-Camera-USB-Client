@@ -6,19 +6,17 @@
 /// @note Système de surveillance vidéo client-serveur utilisant TCP/IP et
 /// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
 /// en temps reels.
+
+#include "clientAuthenticationManager.h"
 #include "clientDisplayManager.h"
 #include "clientImageManager.h"
 #include "clientNetworkManager.h"
+#include "clientResolutionManager.h"
 #include <opencv2/opencv.hpp>
 #include <optional>
 #include <string>
 #include <sys/types.h>
 #include <sys/wait.h>
-
-constexpr const char *AUTH_FILE{"auth.txt"};
-constexpr int RESOLUTION_COUNT{4};
-constexpr int AUTH_PORT{4098};
-extern const int RESOLUTIONS[RESOLUTION_COUNT][2];
 
 /// @enum ActionUtilisateur
 /// @brief Énumération des actions possibles de l'utilisateur
@@ -60,63 +58,6 @@ struct ToucheClavier {
     }
     return {keyCode, ActionUtilisateur::Continuer};
   }
-};
-
-/// @class ResolutionManager
-/// @brief Gère l'affichage des resolution et l'envoi des changements de
-/// résolution.
-class ResolutionManager {
-public:
-  /// @brief Affiche le menu de sélection de résolution dans la terminal
-  static void AfficherMenu();
-
-  /// @brief Envoie une demande de changement de résolution au serveur
-  /// @param network Référence vers le gestionnaire réseau
-  /// @param choix L'indice de résolution choisi (0-3)
-  /// @return true si succès, false sinon
-  static bool EnvoyerNouvelleResolution(const NetworkManager &network,
-                                        int choix);
-
-  /// @brief Vérifie si un choix de résolution est valide.
-  /// @param key Le code de touche reçu
-  /// @return true si c'est '0', '1', '2' ou '3', false sinon
-  static bool EstChoixValide(int key);
-
-  /// @brief Convertit un code de touche en indice de résolution.
-  /// @param key Le code de touche ('0' à '3')
-  /// @return L'indice correspondant (0 à 3)
-  static int ConvertirChoix(int key);
-
-  /// @brief Change la résolution de la caméra
-  /// @param network Référence vers le gestionnaire réseau
-  /// @param choix L'indice de résolution choisi (0-3)
-  /// @return true si succès, false sinon
-  static bool ChangerVers(const NetworkManager &network, int choix);
-};
-
-/// @class AuthenticationManager
-/// @brief Gère l'analyse QR et l'authentification (processus enfant)
-class AuthenticationManager {
-public:
-  /// @brief Analyse une image pour détecter un QR code
-  /// @param image L'image à analyser
-  /// @return Le contenu du QR code, ou std::nullopt si aucun QR détecté
-  static std::optional<std::string> AnalyserQRCode(const cv::Mat &image);
-
-  /// @brief Valide les credentials contre auth.txt
-  /// @param credentials Chaîne format "user:password"
-  /// @return true si valide, false sinon
-  static bool ValiderCredentials(const std::string &credentials);
-
-  /// @brief Envoie le résultat d'authentification au serveur enfant
-  /// @param resultat Le caractère à envoyer ('n', 'v', ou 'b')
-  /// @return Code de sortie du processus enfant
-  static int EnvoyerResultatAuthentification(char resultat);
-
-  /// @brief Processus enfant complet d'authentification
-  /// @param image L'image à analyser
-  /// @return Code de sortie (0 = succès)
-  static int ProcessusEnfantAuthentification(const cv::Mat &image);
 };
 
 /// @class ProtocolHandler
