@@ -1,11 +1,12 @@
 /// @file client.h
 /// @brief Déclarations des classes et structures pour le client de surveillance
 /// vidéo
-/// @authors Reagan Li et Gabriel Suarez Munix
+/// @authors Reagan Li et Gabriel Suarez Muniz
 /// @date 2025/11/20
 /// @note Système de surveillance vidéo client-serveur utilisant TCP/IP et
 /// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
 /// en temps reels.
+#include "clientDisplayManager.h"
 #include "clientNetworkManager.h"
 #include <opencv2/opencv.hpp>
 #include <optional>
@@ -13,8 +14,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-constexpr int KEY_WAIT_MS{30};
-constexpr const char *WINDOW_NAME{"Surveillance vidéo"};
 constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *AUTH_FILE{"auth.txt"};
 constexpr int RESOLUTION_COUNT{4};
@@ -61,52 +60,6 @@ struct ToucheClavier {
     }
     return {keyCode, ActionUtilisateur::Continuer};
   }
-};
-
-/// @class DisplayManager
-/// @brief Gère la fenêtre OpenCV et l'affichage des images.
-class DisplayManager {
-public:
-  /// @brief Constructeur par défaut
-  DisplayManager();
-
-  /// @brief Destructeur - ferme la fenêtre OpenCV
-  ~DisplayManager();
-
-  /// @brief Constructeur de copie supprimé
-  /// @param other Référence vers l'objet à copier
-  DisplayManager(const DisplayManager &) = delete;
-
-  /// @brief Opérateur d'assignation supprimé
-  /// @param other Référence vers l'objet à assigner
-  /// @return Référence vers DisplayManager
-  DisplayManager &operator=(const DisplayManager &) = delete;
-
-  /// @brief Crée la fenêtre d'affichage.
-  void CreerFenetre();
-
-  /// @brief Affiche une image dans la fenêtre.
-  /// @param image L'image à afficher
-  void AfficherImage(const cv::Mat &image) const;
-
-  /// @brief Attend une touche pendant KEY_WAIT_MS millisecondes.
-  /// @return Le code de la touche pressée, ou -1 si aucune touche
-  int AttendreTouche() const;
-
-  /// @brief Montre l'image
-  /// @param image L'image a montrer
-  void MontrerLaPhoto(const cv::Mat &image) const;
-
-  /// @brief Écoute le clavier et retourne la touche interprétée
-  /// @return Structure ToucheClavier avec le code et l'action
-  ToucheClavier EcouterClavier() const;
-
-  /// @brief Affiche un écran noir avec message "Lumiere insuffisante"
-  void AfficherEcranNoir() const;
-
-private:
-  /// @brief Indique si la fenêtre a été créée
-  bool _fenetreCreee;
 };
 
 /// @class ImageManager
