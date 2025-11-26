@@ -7,6 +7,7 @@
 /// OpenCV.Le client se connecte au serveur Odroid-C2 pour recevoir des images
 /// en temps reels.
 #include "clientDisplayManager.h"
+#include "clientImageManager.h"
 #include "clientNetworkManager.h"
 #include <opencv2/opencv.hpp>
 #include <optional>
@@ -14,7 +15,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-constexpr const char *IMAGE_DIRECTORY{"images"};
 constexpr const char *AUTH_FILE{"auth.txt"};
 constexpr int RESOLUTION_COUNT{4};
 constexpr int AUTH_PORT{4098};
@@ -60,34 +60,6 @@ struct ToucheClavier {
     }
     return {keyCode, ActionUtilisateur::Continuer};
   }
-};
-
-/// @class ImageManager
-/// @brief Gère la création du répertoire images et la sauvegarde des
-/// captures.Maintient un compteur d'images et assure la gestion du système de
-/// fichiers.
-class ImageManager {
-public:
-  /// @brief Constructeur par défaut
-  ImageManager();
-
-  /// @brief Crée le répertoire images s'il n'existe pas.
-  /// @return true si succès ou si le répertoire existe déjà, false sinon
-  bool CreerRepertoire() const;
-
-  /// @brief Vide le contenu du répertoire images.
-  /// @return true si succès, false sinon
-  bool ViderRepertoire() const;
-
-  /// @brief Sauvegarde une image au format PNG. Nomme le fichier "image-N.png"
-  /// où N est le compteur actuel. Incrémente le compteur uniquement si la
-  /// sauvegarde réussit.
-  /// @param image L'image à sauvegarder
-  void SauvegarderImage(const cv::Mat &image);
-
-private:
-  /// @brief Compteur pour nommer les images (image-N.png)
-  int _compteurImages;
 };
 
 /// @class ResolutionManager
