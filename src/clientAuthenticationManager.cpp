@@ -93,11 +93,6 @@ int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
 
   std::cout << "Connecté! Envoi du résultat: '" << resultat << "'" << std::endl;
 
-  std::cout << "DEBUGGING CLIENT" << std::endl;
-  std::cout << "Caractère à envoyer (char): '" << resultat << "'" << std::endl;
-  std::cout << "Caractère à envoyer (int): " << static_cast<int>(resultat)
-            << std::endl;
-
   if (send(authSocket, &resultat, 1, 0) != 1) {
     std::cerr << "Échec d'envoi du résultat" << std::endl;
     close(authSocket);
