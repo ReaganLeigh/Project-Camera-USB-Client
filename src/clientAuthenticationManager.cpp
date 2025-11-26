@@ -32,12 +32,10 @@ AuthenticationManager::AnalyserQRCode(const cv::Mat &image) {
          symbol != zbarImage.symbol_end(); ++symbol) {
 
       std::string data = symbol->get_data();
-      std::cout << "QR code détecté: " << data << std::endl;
       return data;
     }
   }
 
-  std::cout << "Aucun QR code détecté" << std::endl;
   return std::nullopt;
 }
 
@@ -45,7 +43,6 @@ bool AuthenticationManager::ValiderCredentials(const std::string &credentials) {
   std::ifstream authFile(AUTH_FILE);
 
   if (!authFile.is_open()) {
-    std::cerr << "Impossible d'ouvrir " << AUTH_FILE << std::endl;
     return false;
   }
 
@@ -54,13 +51,11 @@ bool AuthenticationManager::ValiderCredentials(const std::string &credentials) {
     line.erase(remove_if(line.begin(), line.end(), isspace), line.end());
 
     if (line == credentials) {
-      std::cout << "Credentials VALIDES" << std::endl;
       authFile.close();
       return true;
     }
   }
 
-  std::cout << "Credentials INVALIDES" << std::endl;
   authFile.close();
   return false;
 }
@@ -68,7 +63,6 @@ bool AuthenticationManager::ValiderCredentials(const std::string &credentials) {
 int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
   int authSocket = socket(AF_INET, SOCK_STREAM, 0);
   if (authSocket == -1) {
-    std::cerr << "Échec de création du socket" << std::endl;
     return 1;
   }
 
@@ -77,7 +71,6 @@ int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
   servAddr.sin_port = htons(AUTH_PORT);
 
   if (inet_pton(AF_INET, SERVER_IP, &servAddr.sin_addr) <= 0) {
-    std::cerr << "Adresse IP invalide" << std::endl;
     close(authSocket);
     return 1;
   }
@@ -86,33 +79,24 @@ int AuthenticationManager::EnvoyerResultatAuthentification(char resultat) {
             << std::endl;
 
   if (connect(authSocket, (sockaddr *)&servAddr, sizeof(servAddr)) < 0) {
-    std::cerr << "Échec de connexion au port " << AUTH_PORT << std::endl;
     close(authSocket);
     return 1;
   }
 
-  std::cout << "Connecté! Envoi du résultat: '" << resultat << "'" << std::endl;
-
   if (send(authSocket, &resultat, 1, 0) != 1) {
-    std::cerr << "Échec d'envoi du résultat" << std::endl;
     close(authSocket);
     return 1;
   }
 
   close(authSocket);
-  std::cout << "Résultat envoyé avec succès" << std::endl;
-
   return 0;
 }
 
 int AuthenticationManager::ProcessusEnfantAuthentification(
     const cv::Mat &image) {
-  std::cout << " ENFANT CLIENT DÉMARRÉ" << std::endl;
-
   auto qrDataOpt = AnalyserQRCode(image);
 
   if (!qrDataOpt.has_value()) {
-    std::cout << "Envoi de 'n' (no QR)" << std::endl;
     return EnvoyerResultatAuthentification('n');
   }
 
@@ -120,10 +104,8 @@ int AuthenticationManager::ProcessusEnfantAuthentification(
   bool estValide = ValiderCredentials(qrData);
 
   if (estValide) {
-    std::cout << "Envoi de 'v' (valid)" << std::endl;
     return EnvoyerResultatAuthentification('v');
   } else {
-    std::cout << "Envoi de 'b' (block)" << std::endl;
     return EnvoyerResultatAuthentification('b');
   }
 }

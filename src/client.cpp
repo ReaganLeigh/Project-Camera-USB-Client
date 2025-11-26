@@ -26,11 +26,9 @@ int main() {
 
   while (continuerLaSurveillance) {
     int status;
-    pid_t terminatedPid = waitpid(-1, &status, WNOHANG);
-    if (terminatedPid > 0) {
-      std::cout << "Processus enfant terminé (PID=" << terminatedPid << ")"
-                << std::endl;
-    }
+    pid_t terminatedPid = waitpid(-1, &status, WNOHANG); ///
+    if (terminatedPid > 0) {                             ///
+    } ///
 
     const ToucheClavier touche = displayManager.EcouterClavier();
     if (enAttenteDeResolution) {
@@ -38,8 +36,6 @@ int main() {
         const int choix = ResolutionManager::ConvertirChoix(touche.code);
 
         if (ResolutionManager::ChangerVers(networkManager, choix)) {
-        } else {
-          std::cerr << "Impossible de changer de résolution" << std::endl;
         }
 
         enAttenteDeResolution = false;
@@ -49,7 +45,6 @@ int main() {
       }
 
       if (!networkManager.DemanderUneImage()) {
-        std::cerr << "Échec d'envoi de la commande" << std::endl;
         break;
       }
       continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
@@ -59,22 +54,18 @@ int main() {
     switch (touche.action) {
     case ActionUtilisateur::VeutQuitter:
       if (!networkManager.DemanderArret()) {
-        std::cerr << "Échec d'envoi de la commande d'arrêt" << std::endl;
         continuerLaSurveillance = false;
       } else if (protocolHandler.ServeurAConfirme()) {
-        std::cout << "Arrêt confirmé par le serveur" << std::endl;
         continuerLaSurveillance = false;
       }
       break;
 
     case ActionUtilisateur::VeutChangerResolution:
       if (!networkManager.EnvoyerCaractere('r')) {
-        std::cerr << "Échec d'envoi de la commande de résolution" << std::endl;
         continuerLaSurveillance = false;
       } else {
         auto reponseOpt = networkManager.RecevoirCaractere();
         if (!reponseOpt.has_value()) {
-          std::cerr << "Aucune réponse du serveur" << std::endl;
           continuerLaSurveillance = false;
         } else if (reponseOpt.value() == 'd') {
           displayManager.AfficherEcranNoir();
@@ -88,7 +79,6 @@ int main() {
     case ActionUtilisateur::Continuer:
     default:
       if (!networkManager.DemanderUneImage()) {
-        std::cerr << "Échec d'envoi de la commande au serveur" << std::endl;
         continuerLaSurveillance = false;
       } else {
         continuerLaSurveillance = protocolHandler.RecevoirEtAfficherImage();
