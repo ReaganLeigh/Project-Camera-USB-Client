@@ -43,10 +43,3 @@ void ImageManager::SauvegarderImage(const cv::Mat &image) {
     std::cerr << "Échec de sauvegarde de l'image: " << filename << std::endl;
   }
 }
-
-void ImageManager::ReinitialiserCompteur() { _compteurImages = 0; }
-
-void ImageManager::RecommencerAZero() {
-  ViderRepertoire();
-  ReinitialiserCompteur();
-}
