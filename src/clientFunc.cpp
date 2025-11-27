@@ -47,7 +47,6 @@ bool ProtocolHandler::VerifierBouton() {
     }
 
     if (pid == 0) {
-      std::cout << "pid enfant" << getpid() << std::endl;
       exit(AuthenticationManager::ProcessusEnfantAuthentification(
           imageAAnalyser));
     }
